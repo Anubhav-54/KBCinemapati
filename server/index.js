@@ -16,8 +16,6 @@ const PORT = Number(process.env.PORT ?? 5174);
 const CLIENT_DEV_ORIGIN = process.env.CLIENT_ORIGIN ?? "http://localhost:5173";
 
 const app = express();
-// For an in-person event on shared Wi‑Fi, allowing any origin keeps setup simple.
-// If you want to lock it down later, set CLIENT_ORIGIN and switch back to an allowlist.
 app.use(cors({ origin: true, credentials: true }));
 app.use(express.json());
 
@@ -46,8 +44,6 @@ app.get("/api/join-qr", async (req, res) => {
   const pngDataUrl = await QRCode.toDataURL(url.toString(), { margin: 1, scale: 8 });
   res.json({ roomCode: game.state.roomCode, joinUrl: url.toString(), qrDataUrl: pngDataUrl });
 });
-
-// Organizer-only auth is client-side (admin/accolade123). Teams registration is separate.
 
 app.post("/api/team/register", (req, res) => {
   try {
@@ -81,18 +77,18 @@ app.get("/api/registrations.csv", (_req, res) => {
   res.send(auth.registrationsCsv());
 });
 
-// Serve the built client (single public website deployment).
-// Build output lives at ../client/build (configured in Vite).
+// Serve the built client — try both dist (Vite default) and build
+const clientDistDir = path.join(__dirname, "..", "client", "dist");
 const clientBuildDir = path.join(__dirname, "..", "client", "build");
-if (fs.existsSync(clientBuildDir)) {
-  app.use(express.static(clientBuildDir));
-  // SPA fallback (avoid breaking refresh on /host, /join, /play)
+const clientBuildDirFinal = fs.existsSync(clientDistDir) ? clientDistDir : clientBuildDir;
+
+if (fs.existsSync(clientBuildDirFinal)) {
+  app.use(express.static(clientBuildDirFinal));
   app.get("*", (req, res, next) => {
     if (req.path.startsWith("/api/")) return next();
-    res.sendFile(path.join(clientBuildDir, "index.html"));
+    res.sendFile(path.join(clientBuildDirFinal, "index.html"));
   });
 } else {
-  // Dev / fallback static
   app.use(express.static(path.join(__dirname, "public")));
 }
 
@@ -118,7 +114,6 @@ io.on("connection", (socket) => {
     io.emit("reveal", { questionId: game.state.currentQuestionId, ...reveal });
   });
 
-  // Teams do NOT login; they answer via QR by entering team name.
   socket.on("team:joinAndAnswer", ({ roomCode, teamName, answer, questionId }) => {
     if (roomCode && roomCode !== game.state.roomCode) {
       socket.emit("errorMessage", { message: "Wrong room code." });
@@ -193,7 +188,6 @@ function broadcastState() {
 }
 
 server.listen(PORT, () => {
-  // eslint-disable-next-line no-console
   console.log(`Server running on http://localhost:${PORT}`);
 });
 
@@ -203,4 +197,3 @@ function guessPublicBaseUrl(req) {
   const proto = req.headers["x-forwarded-proto"] || "http";
   return `${proto}://${host}`;
 }
-
