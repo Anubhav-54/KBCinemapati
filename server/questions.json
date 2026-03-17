@@ -1,0 +1,53 @@
+[
+  {
+    "question": "What was the real name of Rancho in the movie 3 Idiots?",
+    "options": ["Raju Rastogi", "Farhan Qureshi", "Chatur Ramalingam", "Phunsukh Wangdu"],
+    "correctAnswer": "D"
+  },
+  {
+    "question": "In 3 Idiots, what was the name of the virus (principal)?",
+    "options": ["Rajendra Rastogi", "Viru Sahastrabuddhe", "Chatur Ramalingam", "Farhan Qureshi"],
+    "correctAnswer": "B"
+  },
+  {
+    "question": "In Dangal, what was the name of Mahavir Singh Phogat’s daughter who became a world champion first?",
+    "options": ["Babita", "Geeta", "Ritu", "Sangeeta"],
+    "correctAnswer": "B"
+  },
+  {
+    "question": "In Baahubali: The Beginning, what is the real identity of Shivudu?",
+    "options": ["Bhallaladeva", "Amarendra Baahubali", "Mahendra Baahubali", "Katappa"],
+    "correctAnswer": "C"
+  },
+  {
+    "question": "In Kabir Singh, what profession does Kabir have?",
+    "options": ["Lawyer", "Doctor", "Engineer", "Police Officer"],
+    "correctAnswer": "B"
+  },
+  {
+    "question": "In Chennai Express, where was Rahul going initially?",
+    "options": ["Goa", "Rameshwaram", "Darjeeling", "Manali"],
+    "correctAnswer": "A"
+  },
+  {
+    "question": "In PK, what was the name of PK’s remote device?",
+    "options": ["Transmitter", "Remote Control", "Locket", "Radio"],
+    "correctAnswer": "B"
+  },
+  {
+    "question": "In Zindagi Na Milegi Dobara, which country do the friends travel to?",
+    "options": ["Italy", "Spain", "France", "Brazil"],
+    "correctAnswer": "B"
+  },
+  {
+    "question": "In Sholay, what was the name of the village?",
+    "options": ["Ramgarh", "Shivgarh", "Mohanpur", "Rajgarh"],
+    "correctAnswer": "A"
+  },
+  {
+    "question": "In Krrish, what is Krrish’s real name?",
+    "options": ["Rohit", "Krishna", "Raj", "Arjun"],
+    "correctAnswer": "B"
+  }
+]
+
